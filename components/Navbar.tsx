@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
             <Link to="/" className="flex items-center space-x-2 md:space-x-3 group">
               <div className="bg-white p-1.5 rounded-xl shadow-inner group-hover:scale-110 transition-transform duration-300">
                 <img 
-                  src={`https://api.iconify.design/solar:shop-2-bold.svg?color=%23023047`} 
+                  src='./logo.png'
                   alt="ShopNest Logo" 
                   className="h-6 w-6 md:h-7 md:w-7"
                 />
