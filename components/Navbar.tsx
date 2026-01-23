@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
             <Link to="/" className="flex items-center space-x-2 md:space-x-3 group">
               <div className="bg-white p-1.5 rounded-xl shadow-inner group-hover:scale-110 transition-transform duration-300">
                 <img 
-                  src='./logo.png'
+                  src={`https://api.iconify.design/solar:shop-2-bold.svg?color=%23023047`} 
                   alt="ShopNest Logo" 
                   className="h-6 w-6 md:h-7 md:w-7"
                 />
@@ -110,7 +110,9 @@ export const Navbar: React.FC = () => {
               <Link to="/wishlist" className="relative p-2 text-white hover:scale-110 transition-transform">
                 <Heart className={`h-5 w-5 ${wishlist.length > 0 ? 'fill-white text-white' : ''}`} />
                 {wishlist.length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-white rounded-full border-2 border-brand-600"></span>
+                  <span className="absolute top-1 right-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[8px] font-black leading-none text-brand-600 bg-white rounded-full shadow-sm">
+                    {wishlist.length}
+                  </span>
                 )}
               </Link>
               
@@ -129,6 +131,11 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center md:hidden ml-auto space-x-1">
             <Link to="/wishlist" className="relative p-2 text-white">
               <Heart className={`h-5 w-5 ${wishlist.length > 0 ? 'fill-white text-white' : ''}`} />
+              {wishlist.length > 0 && (
+                <span className="absolute top-0.5 right-0.5 inline-flex items-center justify-center px-1.5 py-0.5 text-[8px] font-black leading-none text-brand-600 bg-white rounded-full">
+                  {wishlist.length}
+                </span>
+              )}
             </Link>
             <Link to="/cart" className="relative p-2 text-white">
               <ShoppingCart className="h-5 w-5" />
@@ -160,7 +167,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center space-x-3">
               <div className="bg-white p-2 rounded-xl">
                 <img 
-                  src="./logo.png" 
+                  src='./logo.png'
                   alt="Logo" 
                   className="h-6 w-6"
                 />
