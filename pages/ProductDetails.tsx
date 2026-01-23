@@ -173,6 +173,7 @@ export const ProductDetails: React.FC = () => {
                     {allImages.map((img, idx) => (
                       <button 
                         key={idx} 
+                        onMouseEnter={() => setSelectedImage(img)}
                         onClick={() => setSelectedImage(img)} 
                         className={`relative w-16 h-16 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl sm:rounded-2xl border-2 transition-all duration-300 ${activeImage === img ? 'border-brand-600 ring-2 sm:ring-4 ring-brand-50 shadow-lg scale-105' : 'border-slate-100'}`}
                       >
@@ -185,8 +186,8 @@ export const ProductDetails: React.FC = () => {
                 {/* Main Product View Container */}
                 <div className="relative flex-1 aspect-square sm:aspect-square bg-slate-50/30 p-4 sm:p-12 border border-slate-100 rounded-[1.5rem] sm:rounded-[2.5rem] flex items-center justify-center overflow-hidden group order-1 sm:order-2">
                   <img src={getPublicUrl(activeImage)} alt={product.name} className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700" />
-                  <button onClick={() => toggleWishlist(product.id)} className={`absolute top-4 right-4 sm:top-6 sm:right-6 p-3 sm:p-4 rounded-full shadow-2xl border-2 border-brand-600 transition-all ${isLiked ? 'bg-brand-600 text-white' : 'bg-white text-brand-600 active:scale-90'}`}>
-                    <Heart className={`w-5 h-5 sm:w-6 sm:h-6 ${isLiked ? 'fill-current' : ''}`} />
+                  <button onClick={() => toggleWishlist(product.id)} className={`absolute top-4 right-4 sm:top-6 sm:right-6 p-3 sm:p-4 rounded-full shadow-2xl border-2 transition-all ${isLiked ? 'bg-red-50 border-red-100 text-red-600' : 'bg-white border-brand-600 text-brand-600 active:scale-90'}`}>
+                    <Heart className={`w-5 h-5 sm:w-6 sm:h-6 ${isLiked ? 'fill-red-600 text-red-600' : ''}`} />
                   </button>
                 </div>
               </div>
@@ -327,7 +328,7 @@ export const ProductDetails: React.FC = () => {
                     <div className="text-center p-8 sm:p-10 bg-brand-50 rounded-[2rem] sm:rounded-[3rem] min-w-full sm:min-w-[240px] shadow-sm">
                        <p className="text-6xl sm:text-7xl font-bold text-brand-600 mb-2 sm:mb-4">{product.rating.toFixed(1)}</p>
                        <div className="flex justify-center text-amber-400 mb-2 sm:mb-4">
-                         {[...Array(5)].map((_, i) => <Star key={i} className={`w-5 h-5 sm:w-6 sm:h-6 ${i < Math.round(product.rating) ? 'fill-current' : 'text-slate-200'}`} />)}
+                         {[...Array(5)].map((_, i) => <Star key={i} className={`w-5 h-5 sm:w-6 sm:h-6 ${i < Math.round(product.rating) ? 'fill-current' : 'text-amber-200/50'}`} />)}
                        </div>
                        <p className="text-[10px] sm:text-[11px] font-bold text-brand-400 uppercase tracking-widest">Customer Score</p>
                     </div>
@@ -351,7 +352,7 @@ export const ProductDetails: React.FC = () => {
                           <div className="flex space-x-3 sm:space-x-4 bg-white p-4 sm:p-6 rounded-xl sm:rounded-[1.5rem] w-fit border border-slate-100">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <button key={star} type="button" onClick={() => setFormRating(star)} onMouseEnter={() => setFormHover(star)} onMouseLeave={() => setFormHover(0)}>
-                                <Star className={`w-10 h-10 sm:w-12 sm:h-12 transition-all ${star <= (formHover || formRating) ? 'text-amber-400 fill-current scale-110' : 'text-slate-100'}`} />
+                                <Star className={`w-10 h-10 sm:w-12 sm:h-12 transition-all ${star <= (formHover || formRating) ? 'text-amber-400 fill-current scale-110' : 'text-amber-300'}`} />
                               </button>
                             ))}
                           </div>
@@ -383,7 +384,7 @@ export const ProductDetails: React.FC = () => {
                                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-600 text-white flex items-center justify-center font-bold text-base sm:text-lg mr-4 sm:mr-5 shadow-lg">{review.user_name.charAt(0)}</div>
                                 <div><p className="font-bold text-sm sm:text-lg">{review.user_name}</p><p className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-widest">{new Date(review.created_at).toLocaleDateString()}</p></div>
                               </div>
-                              <div className="flex text-amber-400">{[...Array(5)].map((_, j) => (<Star key={j} className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${j < review.rating ? 'fill-current' : 'text-slate-100'}`} />))}</div>
+                              <div className="flex text-amber-400">{[...Array(5)].map((_, j) => (<Star key={j} className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${j < review.rating ? 'fill-current' : 'text-amber-200/50'}`} />))}</div>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base font-bold leading-relaxed italic">"{review.comment}"</p>
                           </div>
